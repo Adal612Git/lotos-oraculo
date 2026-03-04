@@ -1,0 +1,506 @@
+[
+  {
+    "id": 4,
+    "name": "Boilerplate SaaS con Auth + Stripe",
+    "category": "tool",
+    "score": {
+      "id": 1,
+      "idea_id": 4,
+      "market_score": 90.0,
+      "financial_score": 97.56688963210702,
+      "execution_score": 71.57142857142857,
+      "overall_score": 86.37943940117852,
+      "risk_factor": 0.23750000000000002,
+      "expected_value": 113500.0,
+      "risk_adjusted_ev": 74756.00608675744,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:31.859640"
+    }
+  },
+  {
+    "id": 5,
+    "name": "SDK para WhatsApp en LATAM",
+    "category": "api",
+    "score": {
+      "id": 2,
+      "idea_id": 5,
+      "market_score": 76.0,
+      "financial_score": 70.0,
+      "execution_score": 80.0,
+      "overall_score": 75.33333333333333,
+      "risk_factor": 0.25,
+      "expected_value": 34800.0,
+      "risk_adjusted_ev": 19662.0,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:35.954402"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Librería de Componentes UI Premium",
+    "category": "tool",
+    "score": {
+      "id": 3,
+      "idea_id": 6,
+      "market_score": 87.6923076923077,
+      "financial_score": 100.0,
+      "execution_score": 79.71428571428572,
+      "overall_score": 89.13553113553114,
+      "risk_factor": 0.2,
+      "expected_value": 67500.0,
+      "risk_adjusted_ev": 48133.18681318682,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:40.074050"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Visualizador Avanzado de Logs",
+    "category": "saas",
+    "score": {
+      "id": 4,
+      "idea_id": 7,
+      "market_score": 58.97222222222223,
+      "financial_score": 70.0,
+      "execution_score": 73.85714285714286,
+      "overall_score": 67.60978835978837,
+      "risk_factor": 0.3,
+      "expected_value": 24200.0,
+      "risk_adjusted_ev": 11453.09814814815,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:46.243418"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Gestor de Variables de Entorno",
+    "category": "saas",
+    "score": {
+      "id": 5,
+      "idea_id": 8,
+      "market_score": 82.85714285714286,
+      "financial_score": 70.0,
+      "execution_score": 76.0,
+      "overall_score": 76.28571428571429,
+      "risk_factor": 0.3,
+      "expected_value": 10200.0,
+      "risk_adjusted_ev": 5446.8,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:50.357882"
+    }
+  },
+  {
+    "id": 9,
+    "name": "SaaS de Integraciones No-Code",
+    "category": "saas",
+    "score": {
+      "id": 6,
+      "idea_id": 9,
+      "market_score": 97.22727272727272,
+      "financial_score": 76.38297872340425,
+      "execution_score": 65.42857142857143,
+      "overall_score": 79.67960762641614,
+      "risk_factor": 0.3125,
+      "expected_value": 30200.0,
+      "risk_adjusted_ev": 16543.47853343465,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:54.480982"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Control de Versiones para Assets Creativos",
+    "category": "saas",
+    "score": {
+      "id": 7,
+      "idea_id": 10,
+      "market_score": 35.25,
+      "financial_score": 70.0,
+      "execution_score": 65.57142857142857,
+      "overall_score": 56.94047619047618,
+      "risk_factor": 0.32499999999999996,
+      "expected_value": 8100.0,
+      "risk_adjusted_ev": 3113.2205357142852,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:52:58.607451"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Sistema de Reservas con Recordatorios",
+    "category": "saas",
+    "score": {
+      "id": 8,
+      "idea_id": 11,
+      "market_score": 82.85714285714286,
+      "financial_score": 70.0,
+      "execution_score": 84.0,
+      "overall_score": 78.95238095238095,
+      "risk_factor": 0.25,
+      "expected_value": 46200.0,
+      "risk_adjusted_ev": 27357.0,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:04.793432"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Generador Automatizado de Cotizaciones",
+    "category": "saas",
+    "score": {
+      "id": 9,
+      "idea_id": 12,
+      "market_score": 36.38461538461539,
+      "financial_score": 76.38297872340425,
+      "execution_score": 86.0,
+      "overall_score": 66.25586470267321,
+      "risk_factor": 0.2375,
+      "expected_value": 38800.0,
+      "risk_adjusted_ev": 19601.79757228587,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:08.903795"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Generador de Facturas SAT Simplificado",
+    "category": "saas",
+    "score": {
+      "id": 10,
+      "idea_id": 13,
+      "market_score": 65.32894736842105,
+      "financial_score": 70.0,
+      "execution_score": 79.71428571428572,
+      "overall_score": 71.68107769423558,
+      "risk_factor": 0.25,
+      "expected_value": 13600.0,
+      "risk_adjusted_ev": 7311.46992481203,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:13.025260"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Panel de Cobranza Amable",
+    "category": "saas",
+    "score": {
+      "id": 11,
+      "idea_id": 14,
+      "market_score": 54.5,
+      "financial_score": 70.0,
+      "execution_score": 88.0,
+      "overall_score": 70.83333333333333,
+      "risk_factor": 0.22499999999999998,
+      "expected_value": 18800.0,
+      "risk_adjusted_ev": 10320.416666666666,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:17.167695"
+    }
+  },
+  {
+    "id": 15,
+    "name": "Monitoreo de Uptime Económico",
+    "category": "saas",
+    "score": {
+      "id": 12,
+      "idea_id": 15,
+      "market_score": 62.5,
+      "financial_score": 76.38297872340425,
+      "execution_score": 88.0,
+      "overall_score": 75.62765957446808,
+      "risk_factor": 0.22499999999999998,
+      "expected_value": 9600.0,
+      "risk_adjusted_ev": 5626.697872340425,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:21.294573"
+    }
+  },
+  {
+    "id": 16,
+    "name": "Dataset de Precios y Competencia",
+    "category": "api",
+    "score": {
+      "id": 13,
+      "idea_id": 16,
+      "market_score": 84.5,
+      "financial_score": 82.7659574468085,
+      "execution_score": 65.42857142857143,
+      "overall_score": 77.56484295845998,
+      "risk_factor": 0.2875,
+      "expected_value": 19400.0,
+      "risk_adjusted_ev": 10721.400417933131,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:25.415571"
+    }
+  },
+  {
+    "id": 17,
+    "name": "Radar de Licitaciones Públicas",
+    "category": "saas",
+    "score": {
+      "id": 14,
+      "idea_id": 17,
+      "market_score": 41.60714285714286,
+      "financial_score": 76.38297872340425,
+      "execution_score": 67.57142857142857,
+      "overall_score": 61.85385005065856,
+      "risk_factor": 0.3125,
+      "expected_value": 53400.0,
+      "risk_adjusted_ev": 22708.09469984802,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:29.526181"
+    }
+  },
+  {
+    "id": 18,
+    "name": "Índice de Sueldos y Tecnologías",
+    "category": "api",
+    "score": {
+      "id": 15,
+      "idea_id": 18,
+      "market_score": 60.75,
+      "financial_score": 70.0,
+      "execution_score": 79.85714285714286,
+      "overall_score": 70.20238095238095,
+      "risk_factor": 0.2375,
+      "expected_value": 19400.0,
+      "risk_adjusted_ev": 10384.687202380952,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:33.658234"
+    }
+  },
+  {
+    "id": 19,
+    "name": "El Oráculo as a Service",
+    "category": "saas",
+    "score": {
+      "id": 16,
+      "idea_id": 19,
+      "market_score": 49.33333333333333,
+      "financial_score": 70.0,
+      "execution_score": 80.0,
+      "overall_score": 66.44444444444444,
+      "risk_factor": 0.275,
+      "expected_value": 13400.0,
+      "risk_adjusted_ev": 6455.077777777778,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:37.805522"
+    }
+  },
+  {
+    "id": 20,
+    "name": "Videojuego Indie con DLCs",
+    "category": "game",
+    "score": {
+      "id": 17,
+      "idea_id": 20,
+      "market_score": 33.90996800639872,
+      "financial_score": 97.5133422281521,
+      "execution_score": 35.92307692307692,
+      "overall_score": 55.78212905254259,
+      "risk_factor": 0.5125,
+      "expected_value": -5050.0,
+      "risk_adjusted_ev": -1373.2862896122826,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:41.930702"
+    }
+  },
+  {
+    "id": 21,
+    "name": "Manga/Webcomic en Webtoon",
+    "category": "comic",
+    "score": {
+      "id": 18,
+      "idea_id": 21,
+      "market_score": 36.03999600039996,
+      "financial_score": 70.0,
+      "execution_score": 45.0,
+      "overall_score": 50.34666533346665,
+      "risk_factor": 0.3625,
+      "expected_value": -86180.0,
+      "risk_adjusted_ev": -27660.332067543244,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:46.016553"
+    }
+  },
+  {
+    "id": 22,
+    "name": "Webcomic Serializado con Patreon",
+    "category": "comic",
+    "score": {
+      "id": 19,
+      "idea_id": 22,
+      "market_score": 19.53999200159968,
+      "financial_score": 70.0,
+      "execution_score": 62.0,
+      "overall_score": 50.51333066719989,
+      "risk_factor": 0.35,
+      "expected_value": -34000.0,
+      "risk_adjusted_ev": -11163.446077451175,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:50.127502"
+    }
+  },
+  {
+    "id": 23,
+    "name": "Bandas Sonoras Generadas con IA",
+    "category": "design_asset",
+    "score": {
+      "id": 20,
+      "idea_id": 23,
+      "market_score": 35.318627450980394,
+      "financial_score": 100.0,
+      "execution_score": 79.0,
+      "overall_score": 71.43954248366013,
+      "risk_factor": 0.23750000000000002,
+      "expected_value": 3800.0,
+      "risk_adjusted_ev": 2069.9607434640525,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:54.283795"
+    }
+  },
+  {
+    "id": 24,
+    "name": "Bundle de Íconos e Ilustraciones 3D",
+    "category": "design_asset",
+    "score": {
+      "id": 21,
+      "idea_id": 24,
+      "market_score": 65.94059405940594,
+      "financial_score": 89.0,
+      "execution_score": 75.0,
+      "overall_score": 76.64686468646865,
+      "risk_factor": 0.2625,
+      "expected_value": 25000.0,
+      "risk_adjusted_ev": 14131.765676567657,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:53:58.427949"
+    }
+  },
+  {
+    "id": 25,
+    "name": "Tema WordPress Premium y Optimizado",
+    "category": "design_asset",
+    "score": {
+      "id": 22,
+      "idea_id": 25,
+      "market_score": 46.996007984031934,
+      "financial_score": 87.2,
+      "execution_score": 88.0,
+      "overall_score": 74.06533599467731,
+      "risk_factor": 0.275,
+      "expected_value": 68500.0,
+      "risk_adjusted_ev": 36782.69748835662,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:02.567767"
+    }
+  },
+  {
+    "id": 26,
+    "name": "Bootcamp Hiperespecífico 2-4h",
+    "category": "course",
+    "score": {
+      "id": 23,
+      "idea_id": 26,
+      "market_score": 65.19203980099502,
+      "financial_score": 100.0,
+      "execution_score": 96.0,
+      "overall_score": 87.06401326699834,
+      "risk_factor": 0.19999999999999998,
+      "expected_value": 37000.0,
+      "risk_adjusted_ev": 25770.94792703151,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:06.726368"
+    }
+  },
+  {
+    "id": 27,
+    "name": "Libro: 20 Proyectos Reales en X Tech",
+    "category": "course",
+    "score": {
+      "id": 24,
+      "idea_id": 27,
+      "market_score": 45.1998001998002,
+      "financial_score": 98.0,
+      "execution_score": 91.42857142857143,
+      "overall_score": 78.2094572094572,
+      "risk_factor": 0.175,
+      "expected_value": -11000.0,
+      "risk_adjusted_ev": -7097.508241758241,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:10.839449"
+    }
+  },
+  {
+    "id": 28,
+    "name": "Newsletter Premium con Hallazgos de Mercado",
+    "category": "other",
+    "score": {
+      "id": 25,
+      "idea_id": 28,
+      "market_score": 36.98952095808383,
+      "financial_score": 70.0,
+      "execution_score": 100.0,
+      "overall_score": 68.99650698602794,
+      "risk_factor": 0.25,
+      "expected_value": 6800.0,
+      "risk_adjusted_ev": 3518.821856287425,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:14.980576"
+    }
+  },
+  {
+    "id": 29,
+    "name": "Comunidad Premium en Discord/Slack",
+    "category": "other",
+    "score": {
+      "id": 26,
+      "idea_id": 29,
+      "market_score": 67.63725490196079,
+      "financial_score": 70.0,
+      "execution_score": 100.0,
+      "overall_score": 79.2124183006536,
+      "risk_factor": 0.25,
+      "expected_value": 26800.0,
+      "risk_adjusted_ev": 15921.696078431372,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:19.101756"
+    }
+  },
+  {
+    "id": 30,
+    "name": "Auditoría de Código ($499 fijo)",
+    "category": "other",
+    "score": {
+      "id": 27,
+      "idea_id": 30,
+      "market_score": 45.79207920792079,
+      "financial_score": 100.0,
+      "execution_score": 98.0,
+      "overall_score": 81.26402640264025,
+      "risk_factor": 0.2625,
+      "expected_value": 22950.0,
+      "risk_adjusted_ev": 13754.444368811879,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:23.188954"
+    }
+  },
+  {
+    "id": 31,
+    "name": "Soporte Retainer Mensual",
+    "category": "other",
+    "score": {
+      "id": 28,
+      "idea_id": 31,
+      "market_score": 49.19701492537314,
+      "financial_score": 82.7659574468085,
+      "execution_score": 88.0,
+      "overall_score": 73.32099079072721,
+      "risk_factor": 0.325,
+      "expected_value": 87700.0,
+      "risk_adjusted_ev": 43404.19352334074,
+      "success_probability": null,
+      "timestamp": "2026-02-16T16:54:27.283074"
+    }
+  }
+]

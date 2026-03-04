@@ -1,0 +1,2 @@
+# pydantic-settings is required for pydantic v2 BaseSettings
+pydantic-settings>=2.0.0

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Oráculo Determinista | Lotos Quant</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">∞</span>
+                <div class="logo-text">
+                    <h1>El Oráculo Determinista</h1>
+                    <p class="tagline">Lotos Quantitative Intelligence</p>
+                </div>
+            </div>
+            <div class="header-stats" id="headerStats">
+                <div class="stat">
+                    <span class="stat-label">Ideas Analizadas</span>
+                    <span class="stat-value" id="totalIdeas">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Score Promedio</span>
+                    <span class="stat-value" id="avgScore">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">EV Total</span>
+                    <span class="stat-value" id="totalEV">$0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="dashboard">
+                <span>📊</span> Dashboard
+            </button>
+            <button class="tab" data-tab="ranking">
+                <span>🏆</span> Ranking
+            </button>
+            <button class="tab" data-tab="compare">
+                <span>📈</span> Comparar
+            </button>
+            <button class="tab" data-tab="add">
+                <span>➕</span> Añadir Idea
+            </button>
+        </div>
+
+        <!-- Dashboard View -->
+        <div class="tab-content active" id="dashboard">
+            <div class="section-header">
+                <h2>Vista General</h2>
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="refreshData()">
+                        <span>🔄</span> Actualizar
+                    </button>
+                    <button class="btn btn-primary" onclick="exportResults()">
+                        <span>💾</span> Exportar JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Top 3 Ideas -->
+            <div class="top-ideas">
+                <h3>🥇 Top 3 Recomendaciones</h3>
+                <div class="top-ideas-grid" id="topIdeasGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="category-section">
+                <h3>Por Categoría</h3>
+                <div class="category-filters" id="categoryFilters">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="ideas-grid" id="ideasGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Ranking View -->
+        <div class="tab-content" id="ranking">
+            <div class="section-header">
+                <h2>Ranking Completo</h2>
+                <div class="sort-controls">
+                    <label>Ordenar por:</label>
+                    <select id="sortBy" onchange="sortIdeas()">
+                        <option value="risk_adjusted_ev">Risk-Adjusted EV</option>
+                        <option value="overall_score">Score General</option>
+                        <option value="market_score">Score de Mercado</option>
+                        <option value="financial_score">Score Financiero</option>
+                        <option value="execution_score">Score de Ejecución</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="ranking-table" id="rankingTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Idea</th>
+                            <th>Categoría</th>
+                            <th>Score General</th>
+                            <th>Mercado</th>
+                            <th>Financiero</th>
+                            <th>Ejecución</th>
+                            <th>Risk-Adj EV</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Compare View -->
+        <div class="tab-content" id="compare">
+            <div class="section-header">
+                <h2>Comparación Visual</h2>
+                <div class="compare-controls">
+                    <label>Seleccionar ideas (máx 5):</label>
+                    <div id="compareCheckboxes" class="checkbox-list">
+                        <!-- Populated by JS -->
+                    </div>
+                    <button class="btn btn-primary" onclick="updateComparison()">
+                        Comparar Seleccionadas
+                    </button>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Scores por Dimensión</h3>
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Expected Value</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Idea View -->
+        <div class="tab-content" id="add">
+            <div class="section-header">
+                <h2>Añadir Nueva Idea</h2>
+            </div>
+
+            <form class="add-idea-form" id="addIdeaForm" onsubmit="submitIdea(event)">
+                <!-- Basic Info -->
+                <div class="form-section">
+                    <h3>Información Básica</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ideaName">Nombre de la Idea *</label>
+                            <input type="text" id="ideaName" required placeholder="ej. WhatsApp Catalog + Checkout">
+                        </div>
+                        <div class="form-group">
+                            <label for="ideaCategory">Categoría *</label>
+                            <select id="ideaCategory" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="saas">SaaS</option>
+                                <option value="api">API/SDK</option>
+                                <option value="tool">Herramienta Dev</option>
+                                <option value="game">Videojuego</option>
+                                <option value="comic">Comic/Manga</option>
+                                <option value="design_asset">Asset de Diseño</option>
+                                <option value="course">Curso</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="ideaDescription">Descripción</label>
+                            <textarea id="ideaDescription" rows="3" placeholder="Descripción detallada de la idea"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="ideaTarget">Mercado Objetivo</label>
+                            <input type="text" id="ideaTarget" placeholder="ej. Restaurantes LATAM">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Data -->
+                <div class="form-section">
+                    <h3>Datos de Mercado</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="searchVolume">Volumen de Búsqueda Mensual</label>
+                            <input type="number" id="searchVolume" min="0" placeholder="5000">
+                        </div>
+                        <div class="form-group">
+                            <label for="trendDirection">Tendencia</label>
+                            <select id="trendDirection">
+                                <option value="up">📈 Creciendo</option>
+                                <option value="flat">➡️ Estable</option>
+                                <option value="down">📉 Decreciendo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trendGrowth">Crecimiento Anual (%)</label>
+                            <input type="number" id="trendGrowth" step="0.1" placeholder="15.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="competitorCount">Número de Competidores</label>
+                            <input type="number" id="competitorCount" min="0" placeholder="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="avgCompRating">Rating Promedio Competencia</label>
+                            <input type="number" id="avgCompRating" min="0" max="5" step="0.1" placeholder="4.0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Data -->
+                <div class="form-section">
+                    <h3>Proyección Financiera</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="estimatedPrice">Precio ($)</label>
+                            <input type="number" id="estimatedPrice" min="0" step="0.01" placeholder="99.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="pricingModel">Modelo de Precio</label>
+                            <select id="pricingModel">
+                                <option value="subscription">Suscripción</option>
+                                <option value="one-time">Pago Único</option>
+                                <option value="freemium">Freemium</option>
+                                <option value="ads">Publicidad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="estimatedCAC">CAC - Costo Adquisición ($)</label>
+                            <input type="number" id="estimatedCAC" min="0" step="0.01" placeholder="100.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="estimatedLTV">LTV - Lifetime Value ($)</label>
+                            <input type="number" id="estimatedLTV" min="0" step="0.01" placeholder="800.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="churnPct">Churn Mensual (%)</label>
+                            <input type="number" id="churnPct" min="0" max="100" step="0.1" placeholder="3.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="firstYearRevenue">Revenue Año 1 ($)</label>
+                            <input type="number" id="firstYearRevenue" min="0" placeholder="200000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Data -->
+                <div class="form-section">
+                    <h3>Complejidad Técnica</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="functionalScope">Alcance Funcional (1-5)</label>
+                            <input type="number" id="functionalScope" min="1" max="5" placeholder="3">
+                            <small>1=Simple, 5=Muy complejo</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="integrationsComplexity">Integraciones (1-5)</label>
+                            <input type="number" id="integrationsComplexity" min="1" max="5" placeholder="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="persistenceComplexity">Persistencia (1-5)</label>
+                            <input type="number" id="persistenceComplexity" min="1" max="5" placeholder="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="uiComplexity">UI/UX (1-5)</label>
+                            <input type="number" id="uiComplexity" min="1" max="5" placeholder="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="infraComplexity">Infraestructura (1-5)</label>
+                            <input type="number" id="infraComplexity" min="1" max="5" placeholder="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="estimatedWeeks">Semanas Estimadas</label>
+                            <input type="number" id="estimatedWeeks" min="1" step="0.5" placeholder="16">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="hasRequiredSkills" checked>
+                                <span>Tengo las habilidades requeridas</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                        Limpiar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <span>🔮</span> Analizar Idea
+                    </button>
+                </div>
+            </form>
+
+            <div id="analysisResult" class="analysis-result" style="display: none;">
+                <!-- Populated after submission -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>El Oráculo Determinista v1.0 | Lotos Technologies © 2026</p>
+        <p>Powered by Quantitative Intelligence & Mathematical Precision</p>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Analizando...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
